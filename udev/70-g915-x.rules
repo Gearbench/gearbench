@@ -41,7 +41,8 @@
 # taken to work the same way, not checked on the hardware. So the node can
 # carry what is typed, and a program that holds it open can read another
 # account's after a user switch. Gearbench writes such a file to the G915 X
-# LIGHTSPEED alone, for its G keys.
+# LIGHTSPEED and, not yet tested on one, to the G915 X, for their G keys, and
+# none to the G915 X LIGHTSPEED TKL while that write is untested on it.
 #
 # Matched on properties, as 70-g915.rules is, for the reason it gives.
 KERNEL=="hidraw*", SUBSYSTEM=="hidraw", ENV{ID_VENDOR_ID}=="046d", ENV{ID_MODEL_ID}=="c359", ENV{ID_USB_INTERFACE_NUM}=="02", TAG+="uaccess"

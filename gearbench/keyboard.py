@@ -112,8 +112,9 @@ class KeyboardModel:
     #: (keycontrol.TriggeredKeys), empty while not known.
     trigger_numbers: tuple[int, ...] = ()
     #: Whether the custom assignments' write has passed its test on this hardware, which needs
-    #: its G keys' key ids and trigger_numbers. Until it has, no layer file is written and its
-    #: G keys take no binding (assignments_untested).
+    #: its G keys' key ids and trigger_numbers, or is turned on by the owner's decision on a
+    #: relative's test, as the G915 X's is. Until then no layer file is written and its G keys
+    #: take no binding (assignments_untested).
     assignments_tested: bool = False
     #: What one of the G keys its custom assignments bind is called in a line, and what they
     #: do while no file of Gearbench's sets them to report: what an unbound one does, but on a
@@ -316,7 +317,7 @@ def g515_generation(name: str, board: Board, fn_keys: frozenset[int],
 # 2026-10-23 its record follows below. Each has 0x1B05, 0x8101, 0x8051, 0x4523 and 0x8040 beside
 # 0x8071 and 0x8081 in its feature table, so FN's reports, Game Mode's state, the brightness
 # event and its custom assignments come by feature, as on the G515s; their write is refused
-# until that model's own test. Their brightness, but the G915 X LIGHTSPEED's (below), is written
+# until that model's own test, but the G915 X's (below). Their brightness, but the G915 X LIGHTSPEED's (below), is written
 # untested, at each apply, as no source tells whether they keep it (the owner's decision of
 # 2026-10-22, "Allow it too"), and read at each setup, as two of the family keep theirs (the
 # owner's decision of 2026-10-23, "All four lessons"). Each is on interface 02 of its cable, the
@@ -336,9 +337,8 @@ def g515_generation(name: str, board: Board, fn_keys: frozenset[int],
 # gives it its capabilities less G-key lighting; the G316 X pair's and the G512 X pair's are
 # their firmware images' (G HUB's 175.0.16, 186.01.7, 181.5.20 and 177.5.20). The G512 X's
 # analog keys, 0x1B08, wait for a device report (the owner's decision of 2026-10-21).
-# The G915 X's G1 to G9 bind under names of their own and do what the keyboard does with them
-# while unbound (as the owner's "Bindable" and "Their own" of 2026-10-18 have the G915's), but
-# on the G915 X LIGHTSPEED, below; FN with its F1 to F4 is the
+# The G915 X's G1 to G9 bind under names of their own (as the owner's "Bindable" and "Their
+# own" of 2026-10-18 have the G915's); FN with its F1 to F4 is the
 # keyboard's, custom assignments' shortcut and its three onboard profiles. Each key id its
 # control list gives is the keyboard's own (the owner's decision of 2026-10-23, "All four
 # lessons"), its G keys' by the G915 X LIGHTSPEED's control ids, G915X_G_CONTROLS, and the
@@ -347,21 +347,29 @@ G915_X_OWN_KEY = "G key"
 #: The control ids of G1 to G9 on the G915 X LIGHTSPEED, 0x018F to 0x0197 in G order: the
 #: entries at the key ids its G keys were found at by remapping each to a letter, in its own
 #: control list as the device report read it off the owner's on 2026-10-23 (the G-key plan's
-#: steps 4 and 6). The G915 X is taken to have the same (assumed).
+#: steps 4 and 6). The G915 X has the same: a user's device report of one on its cable
+#: (046d:c359, U1 68.00.B0007, 2026-12-01) lists them at the G915 X LIGHTSPEED's nine key ids.
 G915X_G_CONTROLS = tuple(range(0x018F, 0x0198))
-# The G915 X's G keys take the G915 X LIGHTSPEED's rule, an unbound one doing nothing, once its
-# custom assignments are tested (the owner's decision of 2026-10-23, "Yes, same rule"); until
-# then its writes are refused and they send what the keyboard sends for them in its host mode,
-# which the daemon puts it in, tested or not.
+#: The numbers 0x1B05's event 0 gave G1 to G9 by while held, set to report, 02 to 0a, one past
+#: each tag, on the owner's G915 X LIGHTSPEED on 2026-10-23 (the G-key plan's steps 8 and 9),
+#: as the wired G515 TKL gave its F keys one past theirs on 2026-10-22.
+G915X_TRIGGER_NUMBERS = tuple(range(0x02, 0x0B))
+# The G915 X's G keys take their bindings with no G915 X tested (the owner's decision of
+# 2026-12-13, "Lets do it"), on that device report: its table lists 0x1B05 v1, 0x8101 and
+# 0x1B10, and its control list gives G1 to G9 the G915 X LIGHTSPEED's key ids, read off the
+# keyboard again at each setup since its record gives none. Its trigger numbers are taken to
+# be the G915 X LIGHTSPEED's, and its firmware to take the layer file as that one's does
+# (assumed). They take the G915 X LIGHTSPEED's rule, an unbound one doing nothing while
+# Gearbench runs (the owner's decision of 2026-10-23, "Yes, same rule"); with custom
+# assignments off they send what the keyboard sends for them in its host mode, which nothing
+# has read.
 G915_X = replace(g515_generation("G915 X", G915X_BOARD, G915X_FN_KEYS), own_key=G915_X_OWN_KEY,
                  unbound="send what the keyboard sends for them in its host mode",
-                 control_ids=G915X_G_CONTROLS, reports_unbound=True)
+                 control_ids=G915X_G_CONTROLS, trigger_numbers=G915X_TRIGGER_NUMBERS,
+                 assignments_tested=True, reports_unbound=True)
 #: The G915 X LIGHTSPEED's G1 to G9 key ids: each printed its letter when remapped there, on the
 #: owner's on 2026-10-23 (the G-key plan's step 6).
 G915_X_LIGHTSPEED_KEY_IDS = (0x6E, 0x77, 0x6F, 0x78, 0x70, 0x79, 0x71, 0x7A, 0x72)
-#: The numbers 0x1B05's event 0 gave G1 to G9 by while held, set to report, 02 to 0a, one past
-#: each tag, on the same unit (steps 8 and 9).
-G915_X_LIGHTSPEED_TRIGGER_NUMBERS = tuple(range(0x02, 0x0B))
 # Its LIGHTSPEED and Bluetooth buttons stand where the G915's do. It is the family's tested
 # model, on its cable (046d:c356, MPK 26.00.B0012) and through its receiver (40B5): the owner
 # ran its first connect and its G-key plan on one on 2026-10-23, and the record takes what they
@@ -379,7 +387,7 @@ G915_X_LIGHTSPEED_TRIGGER_NUMBERS = tuple(range(0x02, 0x0B))
 G915_X_LIGHTSPEED = replace(
     g515_generation("G915 X LIGHTSPEED", G915X_LIGHTSPEED_BOARD, G915X_FN_KEYS),
     own_key=G915_X_OWN_KEY, unbound="send F13 to F21", control_ids=G915X_G_CONTROLS,
-    key_ids=G915_X_LIGHTSPEED_KEY_IDS, trigger_numbers=G915_X_LIGHTSPEED_TRIGGER_NUMBERS,
+    key_ids=G915_X_LIGHTSPEED_KEY_IDS, trigger_numbers=G915X_TRIGGER_NUMBERS,
     assignments_tested=True, reports_unbound=True, tested=True, keeps_brightness=True)
 G915_X_TKL = g515_generation("G915 X LIGHTSPEED TKL", G915X_TKL_BOARD, G915X_FN_KEYS)
 # G HUB draws the G316 X (c361) on the G316 X 98's board, in every picture of it, with the 98's
@@ -795,7 +803,8 @@ def assignments_untested(product: int | None) -> bool:
 
 def untested_assignment_words(product: int) -> str:
     """Why the G keys of the keyboard of id `product`, where assignments_untested, take no
-    binding yet, for a note and `status`: its F keys on the G515s, the G915 X's G keys."""
+    binding yet, for a note and `status`, in the model's own word for them: its F keys on the
+    G515s."""
     model = MODEL_OF[product]
     return (f"Gearbench does not set the {model.name}'s {model.own_key}s to their bindings "
             f"until that is tested on this model, so they {model.unbound}")

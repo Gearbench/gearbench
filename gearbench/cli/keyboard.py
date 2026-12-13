@@ -462,8 +462,8 @@ def add_lighting_and_bind(sub: Subcommands) -> None:
     bind.add_argument("key", type=str.upper, choices=BINDABLE_KEYS, metavar="KEY",
                       help=f"{G_KEYS[0]} to {G_KEYS[-1]}, which do nothing unbound; or a "
                            f"model's own keys: {own_keys_words()}. Unbound, these send what "
-                           "the keyboard sends for them while Gearbench runs, F13 to F21 on a "
-                           f"G915 X's G keys, but nothing on a {word_list(silent)}, and "
+                           "the keyboard sends for them while Gearbench runs, but nothing "
+                           f"on a {word_list(silent)}, and "
                            + word_list([f"{action} on {word_list(keys, 'and')}"
                                         for action, keys in defaults.items()]))
     bind.add_argument("binding",

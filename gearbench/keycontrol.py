@@ -36,11 +36,14 @@ KeyboardModel.trigger_numbers gives a model's.
 
 from __future__ import annotations
 
+import logging
 import zlib
 from collections.abc import Callable, Iterable, Iterator, Sequence
 
 from .hidpp import WRITE_ONCE_TIMEOUT, Event, Feature, Hidpp
 from .keys import KeyEvent
+
+log = logging.getLogger("gearbench")
 
 F_KEY_CONTROL = 0x1B05
 F_FILES = 0x8101
@@ -274,7 +277,12 @@ class TriggeredKeys:
         one that changes nothing. Its first byte is the trigger number of the key held, 00 for
         none, as the owner's wired G515 TKL sent it one key at a time on 2026-10-22. Each byte
         after it is one more key held: the G915 X LIGHTSPEED sent G1 and G2 held as `02 03`
-        on 2026-10-23. A number of no G key is no key."""
+        on 2026-10-23. A number of no G key is no key, and is said at debug: a model whose
+        trigger numbers are assumed may name its keys by others."""
+        unknown = [number for number in event.data if number and number not in self._g_key_of]
+        if unknown:
+            log.debug("custom assignments named a held key by %s, which no key set to report "
+                      "has", " and ".join(f"{number:#04x}" for number in unknown))
         held = frozenset(self._g_key_of[number] for number in event.data
                          if number in self._g_key_of)
         changed = self._held ^ held

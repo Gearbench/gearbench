@@ -47,7 +47,7 @@
     <p>The keyboards:</p>
     <ul>
       <li>Per-key and zone lighting, with the effects each keyboard's firmware has</li>
-      <li>G1 to G5 on the G915 and G815, F1 to F12 on the G915 TKL and PRO X TKL LIGHTSPEED, and G1 to G9 on the G915 X LIGHTSPEED, bound to key combinations or macros, on the base layer and on the G-Shift layer, used while MR, or a G key or mouse button bound to G-Shift, is held</li>
+      <li>G1 to G5 on the G915 and G815, F1 to F12 on the G915 TKL and PRO X TKL LIGHTSPEED, and G1 to G9 on the G915 X and G915 X LIGHTSPEED, bound to key combinations or macros, on the base layer and on the G-Shift layer, used while MR, or a G key or mouse button bound to G-Shift, is held</li>
       <li>Three M profiles, switched from the window, by the M1 to M3 keys, or, on a keyboard without them, from the tray's menu</li>
       <li>Backlight brightness, rounded down to a level the keyboard keeps</li>
     </ul>
@@ -95,7 +95,7 @@
   <screenshots>
     <screenshot type="default">
       <caption>Keyboard: keys painted by click or drag, G keys and M profiles</caption>
-      <image>https://raw.githubusercontent.com/gearbench/gearbench/v1.3.2/docs/images/hero.png</image>
+      <image>https://raw.githubusercontent.com/gearbench/gearbench/v1.3.3/docs/images/hero.png</image>
     </screenshot>
   </screenshots>
 
@@ -202,15 +202,13 @@
   <content_rating type="oars-1.1"/>
 
   <releases>
-    <release version="1.3.2" date="2026-11-15">
+    <release version="1.3.3" date="2026-12-13">
       <description>
-        <p>The PRO X 60 LIGHTSPEED keyboard is supported, on its cable and
-        through its receiver: per-key lighting, animations, brightness, its
-        FN keys lit while FN is held, battery and Game Mode's state.</p>
-        <p>Commands run as root with no invoking user no longer start
-        PipeWire's programs, and root's saves and the G HUB import refuse
-        folders another account could change. Fixes to the device report
-        and to status.</p>
+        <p>A G915 X's G1 to G9 take their bindings, and one left unbound
+        does nothing while Gearbench runs. Not yet tested on a G915 X:
+        turned on from a device report of one.</p>
+        <p>With --verbose, the daemon logs a key that a keyboard's custom
+        assignments report held by a number it knows no key by.</p>
       </description>
     </release>
   </releases>

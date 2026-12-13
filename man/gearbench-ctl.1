@@ -4,7 +4,7 @@
 .\"
 .\" Keep this in step with build_parser() in gearbench/cli/. A man page that
 .\" disagrees with --help is worse than none.
-.TH GEARBENCH\-CTL 1 "2026-11-15" "gearbench\-ctl 1.3.2" "User Commands"
+.TH GEARBENCH\-CTL 1 "2026-12-13" "gearbench\-ctl 1.3.3" "User Commands"
 .\" Command, option, key and file names must not break at a hyphen, and a
 .\" justified line spreads them apart. groff's man macros set the adjustment
 .\" again from the AD string at each tagged paragraph, so .ad l alone lasts
@@ -1392,13 +1392,12 @@ A key name matches in any case.
 An unbound F key types its own key on a G915 TKL or PRO X TKL LIGHTSPEED,
 where Gearbench types it, and on a G515, whose keyboard's BASE layer of custom
 assignments leaves it out once its write is tested. The keys of the G515's newer relatives do the same, each
-doing what it does without the daemon, but the G915 X's G keys, while their
-write is untested, send what the keyboard sends for them in its host mode,
-which the daemon puts it in. A G915 X LIGHTSPEED's G key is the
+doing what it does without the daemon. A G915 X's or G915 X LIGHTSPEED's G
+key is the
 exception: that BASE layer sets it to report, bound or not, so it does nothing
 while unbound, as G1 to G5 do. On a model
 whose custom assignments' write
-is not yet tested on the hardware, the binding is saved and the reply's note
+is not yet tested on the hardware, but the G915 X, the binding is saved and the reply's note
 says what the keys do until then. Once that write is tested, a G515's key,
 or one of its newer relatives' but the G915 X pair's, is set to report only
 while it is bound on the base layer, so one bound with
@@ -4684,10 +4683,14 @@ custom assignments under names of their own (see
 .BR bind ),
 and that write is refused with nothing sent until it is tested on each
 model. It passed on the G915 X LIGHTSPEED, whose G1 to G9 take their
-bindings on either route. There the keyboard's BASE layer sets all nine to report to
+bindings on either route. The G915 X's G1 to G9 take theirs with that write
+not yet tested on one: a device report of one on its cable (2026-12-01)
+lists HID++ features 0x1B05, 0x8101 and 0x1B10 and gives its G keys the
+G915 X LIGHTSPEED's key ids, and the numbers its events name them by are
+taken to be that keyboard's. On both the keyboard's BASE layer sets all nine to report to
 the daemon, bound or not, so a bind writes nothing to the keyboard and an
 unbound G key does nothing while the layer is set.
-Without the layer, the keyboard sends F13 to F21 for G1 to G9, which GNOME
+Without the layer, a G915 X LIGHTSPEED sends F13 to F21 for G1 to G9, which GNOME
 takes for Settings (F13), mic mute (F20) and the touchpad (F21).
 The keyboard is without the layer, for example, after the daemon's
 stop, while the daemon has no virtual keyboard or the session is not active,
@@ -5583,8 +5586,8 @@ in place of typing, read them and type them back through
 .IR /dev/uinput .
 F1 to F4 did so on a wired G515 TKL on 2026-10-22, and G1 to G9 on a
 G915 X LIGHTSPEED on its cable on 2026-10-23; other keys are taken to.
-The daemon writes custom assignments to the G915 X LIGHTSPEED alone, for its
-G keys.
+The daemon writes custom assignments to the G915 X LIGHTSPEED and, not yet
+tested on one, to the G915 X, for their G keys, and to no other model.
 With its custom assignments off the G915 X LIGHTSPEED sent no report of FN
 held on 2026-10-23, nor of Ctrl, Shift, Alt or Super held on 2026-10-30,
 and the PRO X 60 LIGHTSPEED none of FN held on 2026-11-14;
@@ -6544,11 +6547,12 @@ line says
 until the daemon has set the keyboard up, and then begins with
 .BR claimed :
 repeat until it does.
-A G915 X LIGHTSPEED's G1 to G9 are all set to report to the daemon while it
-has a virtual keyboard and the session is active. A daemon killed then,
-before its stop, leaves them sending nothing, F13 to F21 included, until the
-daemon starts again or the keyboard loses power: its cable out and the
-keyboard switched off.
+A G915 X's or G915 X LIGHTSPEED's G1 to G9 are all set to report to the
+daemon while it has a virtual keyboard and the session is active. A daemon
+killed then, before its stop, leaves them sending nothing, a G915 X
+LIGHTSPEED's F13 to F21 included, until the daemon starts again or the
+keyboard loses power: its cable out and, on a G915 X LIGHTSPEED, the keyboard
+switched off.
 .PP
 Where the daemon cannot reach the keyboard, power cycle it: unplug the cable
 of one with no battery and plug it back in, or switch one with a battery off
